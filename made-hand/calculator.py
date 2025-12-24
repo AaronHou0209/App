@@ -72,14 +72,14 @@ frame.pack()
         
 # make function to process operator
 
-A = "0"
+A = None
 B = None 
 C = None 
 operator = None 
 
 def clear_all():
     global A,B, operator
-    A = "0"
+    A = None 
     operator = None 
     B = None 
 
@@ -97,6 +97,7 @@ def button_clicked(value):
         if value == "AC" :
             clear_all()
             label["text"] = "0"
+            sub_label["text"] =  ""
         elif value == "+/-":
            if label["text"] == "0":
                pass
@@ -118,30 +119,45 @@ def button_clicked(value):
                 numB = float(B)
                 
                 if operator == "+":
-                    C = A + B 
-                    label["text"] = remove_zero_decimal(numA + numB)
+                    C = round(numA + numB, 5)
+                    label["text"] = remove_zero_decimal(C)
                     sub_label["text"] = ""
+                    operator,A, B = None, None,None
                 elif operator == "x":
-                    label["text"] = remove_zero_decimal(numA * numB)
+                    C = round(numA * numB, 5)
+                    label["text"] = remove_zero_decimal(C)
                     sub_label["text"] = ""
+                    operator,A, B = None, None,None
                 elif operator == "-":
-                    label["text"] = remove_zero_decimal(numA - numB)
+                    C = round(numA - numB, 5)
+                    label["text"] = remove_zero_decimal(C)
                     sub_label["text"] = ""
+                    operator,A, B = None, None,None
                 elif operator == "÷":
-                    if int(numB) == 0:
-                        label["text"] = "Can't division Zero"
+                    if float(numB) == 0:
+                        label["text"] = "Can't deivied by Zero"
                         sub_label["text"] = ""
                     else:
-                        label["text"] = remove_zero_decimal(numA / numB)
+                        C = round(numA / numB, 5)
+                        label["text"] = remove_zero_decimal(C)
                         sub_label["text"] = ""
+                        operator,A, B = None, None,None 
+         
+                   
             
                 
                         
         elif value in "÷x-+":
-            A = label["text"] 
-            operator = value 
-            label["text"]  = "0"
-            sub_label["text"] = A + operator
+            if A is None:
+                A = label["text"] 
+                operator = value 
+                label["text"]  = "0"
+                sub_label["text"] = A + operator
+            else :
+                operator = value
+                sub_label["text"] = A + value 
+    
+    
         
             
         
@@ -156,10 +172,10 @@ def button_clicked(value):
                 label["text"] += value
         elif value == "√":
             if float(label["text"]) > 0:
-                result = math.sqrt(float(label["text"]))    
+                result = round(math.sqrt(float(label["text"])),5)
                 label["text"] = remove_zero_decimal(result)
             else:
-                result = cmath.sqrt(float(label["text"]))    
+                result =round(cmath.sqrt(float(label["text"])),5)    
                 label["text"] = str(result)
 
 
